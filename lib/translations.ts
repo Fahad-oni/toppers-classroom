@@ -65,7 +65,9 @@ export const copy = {
   phone:{bn:"মোবাইল",en:"Phone"},
   messageLabel:{bn:"বার্তা",en:"Message"},
   submit:{bn:"পাঠান",en:"Send"},
-  sent:{bn:"বার্তা জমা হয়েছে।",en:"Message submitted."}
+  sent:{bn:"বার্তা জমা হয়েছে।",en:"Message submitted."},
+  submitFailed:{bn:"বার্তা পাঠানো যায়নি। আবার চেষ্টা করুন।",en:"Could not send the message. Please try again."},
+  saveFailed:{bn:"সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",en:"Could not save. Please try again."}
  },
  footer: {
   quickLinks:{bn:"দ্রুত লিংক",en:"Quick links"},

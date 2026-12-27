@@ -6,7 +6,7 @@ Bangla-first educational coaching website built with Next.js App Router, TypeScr
 
 1. Install Node.js 20.9+ (Node 22 LTS recommended) and npm.
 2. In this folder run `npm install`.
-3. Copy `.env.example` to `.env.local`. Set your MongoDB connection string and database name. Configure network access for your deployment.
+3. Copy `.env.example` to `.env.local`. To enable database features, set `MONGODB_URI` to the complete connection URI from MongoDB Atlas > Connect > Drivers and set the database name. The sample leaves this value blank for demo mode; never deploy a sample or placeholder hostname. Configure Atlas network access for your deployment.
 4. Generate a random session password of at least 32 characters. Set `ADMIN_EMAIL` and a bcrypt password hash in `ADMIN_PASSWORD_HASH`. Generate a hash locally with `node -e "require('bcryptjs').hash(process.argv[1],12).then(console.log)" 'YOUR_PASSWORD'` (avoid putting real secrets in shell history; alternatively use an interactive prompt). Do not commit secrets.
 5. Run `npm run dev` and open http://localhost:3000.
 6. Visit `/admin`, sign in, then click **Seed initial content**. This inserts the supplied courses, teachers and contact settings without overwriting existing records. Without MongoDB the public site runs in demo mode, with WhatsApp inquiry instead of form submission.
@@ -49,7 +49,7 @@ lib/
 
 ## Production deployment
 
-1. Create a MongoDB Atlas database and restricted application user. Set the environment variables in your hosting provider (e.g. Vercel).
+1. Create a MongoDB Atlas database and restricted application user. In Vercel, set `MONGODB_URI` to the exact URI from Atlas > Connect > Drivers. The hostname after `@` must be your real cluster host (for example, `cluster0.xxxxx.mongodb.net`), not the word `CLUSTER`; URL-encode special characters in the database user's password. Also set `MONGODB_DB`, `SESSION_PASSWORD` (at least 32 random characters), `ADMIN_EMAIL`, and a valid bcrypt `ADMIN_PASSWORD_HASH`.
 2. Run `npm run build` locally or in CI, then deploy the Next.js project. Set `NEXT_PUBLIC_SITE_URL` to your public HTTPS origin.
 3. Sign in at `/admin`, seed the content, confirm all contact information and WhatsApp, and publish real routines and notices.
 4. Test admissions, duplicate retries, admin access, mobile layout and CSV export on the deployed site. Configure monitoring, backups and a privacy policy appropriate for collecting student and guardian data.
